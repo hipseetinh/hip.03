@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doãn Tiến Dũng (@hips) — Personal Profile</title>
+  <meta name="description" content="Trang giới thiệu bản thân của Doãn Tiến Dũng (@hips) — TP. Đồng Hới, Quảng Bình." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#08080a',
+            surface: '#111114',
+            titanium: '#a1a1aa',
+            silver: '#e4e4e7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-color: #08080a;
+      --card-bg: rgba(18, 18, 22, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --spotlight: rgba(228, 228, 231, 0.12);
+    }
+
+    html:not(.dark) {
+      --bg-color: #f4f4f6;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --spotlight: rgba(24, 24, 27, 0.06);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Grid Background */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(161, 161, 170, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(161, 161, 170, 0.06) 1px, transparent 1px);
+    }
+
+    /* Aurora Ambient Glow */
+    .aurora {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(212, 212, 216, 0.11) 0%, rgba(113, 113, 122, 0.05) 40%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translateX(-52%) translateY(0px) scale(1); }
+      100% { transform: translateX(-48%) translateY(30px) scale(1.08); }
+    }
+
+    /* Bento Glass Card with Spotlight */
+    .bento-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(228, 228, 231, 0.22);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+    }
+
+    html:not(.dark) .bento-card:hover {
+      border-color: rgba(24, 24, 27, 0.18);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.12);
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), var(--spotlight), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Metallic Text */
+    .text-titanium-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 48%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html:not(.dark) .text-titanium-gradient {
+      background: linear-gradient(135deg, #09090b 0%, #3f3f46 55%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Vinyl Spin */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinSlow 9s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation: spinSlow 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 22%; }
+      50% { height: 100%; }
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: currentColor;
+      height: 22%;
+      transition: height 0.2s ease;
+    }
+
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite 0.0s; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.85s ease-in-out infinite 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.65s ease-in-out infinite 0.1s; }
+
+    /* Custom Range Slider */
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(161, 161, 170, 0.25);
+      height: 4px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e4e4e7;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    html:not(.dark) input[type="range"].custom-slider::-webkit-slider-thumb {
+      background: #18181b;
+    }
+
+    input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cursor blink */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen antialiased selection:bg-zinc-700 selection:text-white">
+  <!-- Ambient Glow -->
+  <div class="aurora"></div>
+
+  <!-- Floating Navigation -->
+  <nav class="sticky top-4 z-50 max-w-5xl mx-auto px-4">
+    <div class="bento-card !rounded-full px-5 py-2.5 flex items-center justify-between shadow-lg">
+      <div class="bento-content flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span class="font-mono text-sm font-semibold tracking-tight">@hips</span>
+      </div>
+
+      <div class="bento-content hidden sm:flex items-center gap-6 text-xs font-medium text-zinc-400">
+        <a href="#hero" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Hồ sơ</a>
+        <a href="#music" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Âm nhạc</a>
+        <a href="#vibe" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Sở thích</a>
+        <a href="#contact" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Liên hệ</a>
+      </div>
+
+      <div class="bento-content flex items-center gap-2">
+        <button id="themeToggle" aria-label="Đổi chế độ Sáng/Tối" class="p-2 rounded-full hover:bg-zinc-200/60 dark:hover:bg-zinc-800/80 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-zinc-300"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Bento Grid Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 pt-8 pb-20">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+
+      <!-- === CARD 1: HERO PROFILE === -->
+      <section id="hero" class="bento-card md:col-span-8 p-6 sm:p-8 reveal">
+        <div class="bento-content flex flex-col sm:flex-row items-center sm:items-start gap-6">
+          <!-- Avatar with Edit Button -->
+          <div class="relative group shrink-0">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl p-[2px] bg-gradient-to-tr from-zinc-700 via-zinc-300 to-zinc-700 shadow-2xl">
+              <div class="w-full h-full rounded-[22px] overflow-hidden bg-zinc-900">
+                <img
+                  id="avatarImg"
+                  src="image_c8bbff.jpg"
+                  alt="Doãn Tiến Dũng Avatar"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80'"
+                />
+              </div>
+            </div>
+            <!-- Change Avatar Button -->
+            <button
+              id="openAvatarModal"
+              title="Đổi ảnh đại diện"
+              class="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border border-zinc-700 dark:border-zinc-300 flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+            >
+              <i data-lucide="camera" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Info -->
+          <div class="flex-1 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 border border-zinc-300/60 dark:border-zinc-700/60 text-xs font-mono text-zinc-600 dark:text-zinc-300 mb-3">
+              <span>@hips</span>
+              <span class="opacity-40">•</span>
+              <span>06.10.2003</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-titanium-gradient">
+              Doãn Tiến Dũng
+            </h1>
+
+            <!-- Location Pin -->
+            <div class="mt-2 inline-flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+              <i data-lucide="map-pin" class="w-4 h-4 text-zinc-700 dark:text-zinc-200 drop-shadow-[0_0_6px_rgba(228,228,231,0.7)]"></i>
+              <span>TP. Đồng Hới, Quảng Bình</span>
+            </div>
+
+            <!-- Typewriter Bio -->
+            <p class="mt-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 min-h-[1.75rem] font-normal">
+              <span id="typewriterText"></span><span class="cursor-blink font-mono text-zinc-400">|</span>
+            </p>
+
+            <!-- Quick Actions -->
+            <div class="mt-5 flex flex-wrap justify-center sm:justify-start gap-2.5">
+              <a href="https://www.facebook.com/Hips.03" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition-opacity">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                Nhắn tin ngay
+              </a>
+              <button onclick="copyToClipboard('0398385675', 'Số Zalo')"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 border border-zinc-300/70 dark:border-zinc-700/70 text-xs font-medium hover:bg-zinc-300/70 dark:hover:bg-zinc-700/80 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Copy Zalo
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === CARD 2: LIVE LOCATION & CLOCK === -->
+      <section class="bento-card md:col-span-4 p-6 flex flex-col justify-between reveal">
+        <div class="bento-content flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Địa điểm</span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            GMT+7
+          </span>
+        </div>
+
+        <div class="bento-content my-6">
+          <div id="liveClock" class="font-mono text-4xl font-bold tracking-tight text-titanium-gradient">
+            --:--:--
+          </div>
+          <div id="liveDate" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 font-mono">
+            Đang tải ngày...
+          </div>
+        </div>
+
+        <div class="bento-content pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-semibold">TP. Đồng Hới</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Quảng Bình, Việt Nam</p>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center">
+            <i data-lucide="compass" class="w-5 h-5 text-zinc-600 dark:text-zinc-300"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- === CARD 3: MOTTO - OVERTHINKING === -->
+      <section class="bento-card md:col-span-5 p-6 sm:p-8 flex flex-col justify-between min-h-[220px] reveal">
+        <div class="bento-content flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Châm ngôn sống</span>
+          <i data-lucide="sparkles" class="w-4 h-4 text-zinc-400"></i>
+        </div>
+
+        <div class="bento-content my-auto py-6 text-center">
+          <p class="font-serif italic text-4xl sm:text-5xl font-medium tracking-wide text-titanium-gradient select-none">
+            Overthinking
+          </p>
+          <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-zinc-500 to-transparent mx-auto mt-4 opacity-60"></div>
+        </div>
+
+        <div class="bento-content flex items-center justify-center">
+          <span class="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500">Quiet Mind • Deep Thoughts</span>
+        </div>
+      </section>
+
+      <!-- === CARD 4: YOUTUBE MUSIC PLAYER === -->
+      <section id="music" class="bento-card md:col-span-7 p-6 reveal">
+        <div class="bento-content flex flex-col h-full justify-between gap-4">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Now Playing</span>
+              <div id="eqContainer" class="flex items-end gap-[2px] h-3.5 text-zinc-500 dark:text-zinc-300">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="toggleMiniVideo" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-zinc-300/70 dark:hover:bg-zinc-700 transition-colors">
+                <i data-lucide="tv" class="w-3.5 h-3.5"></i>
+                <span>Mini Video</span>
+              </button>
+              <a href="https://www.youtube.com/watch?v=Ra1RE9eV-Mk" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-zinc-300/70 dark:hover:bg-zinc-700 transition-colors">
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+                <span>YouTube</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Track Info & Vinyl -->
+          <div class="flex items-center gap-4">
+            <div class="relative shrink-0">
+              <div id="vinylDisc" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 bg-zinc-900 border border-zinc-700 shadow-xl vinyl-paused relative overflow-hidden">
+                <img
+                  src="https://img.youtube.com/vi/Ra1RE9eV-Mk/hqdefault.jpg"
+                  alt="Thanh Xuân Không Đợi Remix"
+                  class="w-full h-full object-cover rounded-full"
+                />
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-4 h-4 rounded-full bg-obsidian border-2 border-zinc-500"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <h2 class="text-base sm:text-lg font-bold truncate">
+                Thanh Xuân Không Đợi (Thazh x Đông Remix)
+              </h2>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                Air Remix • Bản Nữ Cover
+              </p>
+              <p id="playerStatus" class="text-[11px] font-mono text-zinc-400 mt-1.5">
+                Bấm Play để phát nhạc từ YouTube
+              </p>
+            </div>
+          </div>
+
+          <!-- Hidden / Toggleable YouTube Player Container -->
+          <div id="miniVideoWrapper" class="hidden rounded-xl overflow-hidden border border-zinc-700/60 bg-black aspect-video w-full">
+            <div id="ytPlayer"></div>
+          </div>
+
+          <!-- Progress & Controls -->
+          <div class="space-y-3">
+            <!-- Seek Bar -->
+            <div class="flex items-center gap-2.5 text-[11px] font-mono text-zinc-500">
+              <span id="currentTime">0:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" class="custom-slider flex-1" />
+              <span id="durationTime">3:26</span>
+            </div>
+
+            <!-- Buttons & Volume -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="playPauseBtn" class="w-10 h-10 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center hover:scale-105 transition-transform shadow-md">
+                  <i id="playIcon" data-lucide="play" class="w-4 h-4 ml-0.5"></i>
+                  <i id="pauseIcon" data-lucide="pause" class="w-4 h-4 hidden"></i>
+                </button>
+                <button id="muteBtn" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:bg-zinc-300/70 dark:hover:bg-zinc-700 transition-colors">
+                  <i id="volHighIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+                  <i id="volMuteIcon" data-lucide="volume-x" class="w-4 h-4 hidden"></i>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 w-28 sm:w-36">
+                <i data-lucide="volume-1" class="w-3.5 h-3.5 text-zinc-500 shrink-0"></i>
+                <input id="volumeSlider" type="range" min="0" max="100" value="75" class="custom-slider w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- === CARD 5: INTERESTS / VIBE === -->
+      <section id="vibe" class="bento-card md:col-span-5 p-6 reveal">
+        <div class="bento-content">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Sở thích & Gu</span>
+            <i data-lucide="layers" class="w-4 h-4 text-zinc-400"></i>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/70 border border-zinc-300/50 dark:border-zinc-700/50 text-xs font-medium">
+              <i data-lucide="wrench" class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-300"></i>
+              Độ xe & Chăm sóc xe
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/70 border border-zinc-300/50 dark:border-zinc-700/50 text-xs font-medium">
+              <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-300"></i>
+              Gaming
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/70 border border-zinc-300/50 dark:border-zinc-700/50 text-xs font-medium">
+              <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-300"></i>
+              Edit Video & Màu phim
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/70 border border-zinc-300/50 dark:border-zinc-700/50 text-xs font-medium">
+              <i data-lucide="languages" class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-300"></i>
+              Học tiếng Trung
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/70 border border-zinc-300/50 dark:border-zinc-700/50 text-xs font-medium">
+              <i data-lucide="coffee" class="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-300"></i>
+              Cà phê đá & Nhạc Remix
+            </span>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            Thích những thứ tối giản, tông đen bóng kết hợp xám titan, chill nhạc khuya và tự tay chăm chút từng chi tiết nhỏ mỗi ngày.
+          </p>
+        </div>
+      </section>
+
+      <!-- === CARD 6: SOCIALS & CONTACT === -->
+      <section id="contact" class="bento-card md:col-span-7 p-6 reveal">
+        <div class="bento-content">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Kết nối & Liên hệ</span>
+            <i data-lucide="send" class="w-4 h-4 text-zinc-400"></i>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Facebook -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-200/50 dark:bg-zinc-900/70 border border-zinc-300/50 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+              <a href="https://www.facebook.com/Hips.03" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
+                  <i data-lucide="facebook" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Facebook</p>
+                  <p class="text-sm font-semibold truncate">Hips.03</p>
+                </div>
+              </a>
+              <button onclick="copyToClipboard('https://www.facebook.com/Hips.03', 'Link Facebook')" title="Sao chép" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Instagram -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-200/50 dark:bg-zinc-900/70 border border-zinc-300/50 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+              <a href="https://www.instagram.com/hipseetinh" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-500 flex items-center justify-center shrink-0">
+                  <i data-lucide="instagram" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Instagram</p>
+                  <p class="text-sm font-semibold truncate">@hipseetinh</p>
+                </div>
+              </a>
+              <button onclick="copyToClipboard('@hipseetinh', 'Instagram')" title="Sao chép" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Zalo -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-200/50 dark:bg-zinc-900/70 border border-zinc-300/50 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+              <a href="https://zalo.me/0398385675" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0 font-bold text-xs">
+                  Zalo
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Zalo</p>
+                  <p class="text-sm font-semibold font-mono truncate">0398385675</p>
+                </div>
+              </a>
+              <button onclick="copyToClipboard('0398385675', 'Số Zalo')" title="Sao chép" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-200/50 dark:bg-zinc-900/70 border border-zinc-300/50 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+              <a href="mailto:hips.03@outlook.com" class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-zinc-500/15 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Email</p>
+                  <p class="text-sm font-semibold truncate">hips.03@outlook.com</p>
+                </div>
+              </a>
+              <button onclick="copyToClipboard('hips.03@outlook.com', 'Email')" title="Sao chép" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-zinc-500 font-mono">
+      © <span id="yearNow">2026</span> Doãn Tiến Dũng (@hips) • Made with Obsidian & Titanium vibe
+    </footer>
+  </main>
+
+  <!-- Avatar Change Modal -->
+  <div id="avatarModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bento-card w-full max-w-md p-6">
+      <div class="bento-content">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold">Đổi ảnh đại diện</h3>
+          <button id="closeAvatarModal" class="p-1.5 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">Tải ảnh từ thiết bị</label>
+            <input id="avatarFileInput" type="file" accept="image/*" class="block w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-zinc-900 dark:file:bg-zinc-100 file:text-white dark:file:text-zinc-900 hover:file:opacity-90 cursor-pointer" />
+          </div>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-zinc-700/50"></div>
+            <span class="shrink mx-3 text-[11px] text-zinc-500 font-mono">HOẶC</span>
+            <div class="flex-grow border-t border-zinc-700/50"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">Dán link ảnh trực tiếp</label>
+            <div class="flex gap-2">
+              <input id="avatarUrlInput" type="url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-zinc-400" />
+              <button id="saveAvatarUrl" class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold">Lưu</button>
+            </div>
+          </div>
+
+          <button id="resetAvatarBtn" class="w-full py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors">
+            Khôi phục ảnh mặc định
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold shadow-2xl border border-zinc-700 dark:border-zinc-300">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toastMsg">Đã sao chép!</span>
+    </div>
+  </div>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // === 1. THEME TOGGLE ===
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('hips_theme');
+    if (savedTheme === 'light') htmlEl.classList.remove('dark');
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('hips_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // === 2. SPOTLIGHT HOVER EFFECT ===
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // === 3. SCROLL REVEAL ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), idx * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // === 4. TYPEWRITER BIO ===
+    const phrases = [
+      "Obsidian Black & Titanium Silver.",
+      "Ít nói, thích sự tối giản và chill nhạc khuya.",
+      "TP. Đồng Hới, Quảng Bình — Việt Nam."
+    ];
+    let pIdx = 0, cIdx = 0, isDeleting = false;
+    const twEl = document.getElementById('typewriterText');
+
+    function typeLoop() {
+      const current = phrases[pIdx];
+      twEl.textContent = isDeleting ? current.slice(0, cIdx--) : current.slice(0, cIdx++);
+      let delay = isDeleting ? 35 : 65;
+      if (!isDeleting && cIdx > current.length) {
+        delay = 2000;
+        isDeleting = true;
+      } else if (isDeleting && cIdx < 0) {
+        isDeleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        cIdx = 0;
+        delay = 400;
+      }
+      setTimeout(typeLoop, delay);
+    }
+    typeLoop();
+
+    // === 5. LIVE CLOCK (TP. ĐỒNG HỚI, QUẢNG BÌNH) ===
+    function updateClock() {
+      const now = new Date();
+      const timeStr = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      }).format(now);
+
+      const dateStr = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+      }).format(now);
+
+      document.getElementById('liveClock').textContent = timeStr;
+      document.getElementById('liveDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // === 6. TOAST & COPY ===
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyToClipboard(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Đã sao chép ${label}: ${text}`);
+      }).catch(() => {
+        showToast(`Không thể sao chép tự động`);
+      });
+    }
+
+    // === 7. AVATAR MODAL & LOCALSTORAGE ===
+    const DEFAULT_AVATAR = 'image_c8bbff.jpg';
+    const avatarImg = document.getElementById('avatarImg');
+    const savedAvatar = localStorage.getItem('hips_avatar');
+    if (savedAvatar) avatarImg.src = savedAvatar;
+
+    const avatarModal = document.getElementById('avatarModal');
+    document.getElementById('openAvatarModal').addEventListener('click', () => {
+      avatarModal.classList.remove('hidden');
+      avatarModal.classList.add('flex');
+    });
+    document.getElementById('closeAvatarModal').addEventListener('click', () => {
+      avatarModal.classList.add('hidden');
+      avatarModal.classList.remove('flex');
+    });
+    avatarModal.addEventListener('click', e => {
+      if (e.target === avatarModal) {
+        avatarModal.classList.add('hidden');
+        avatarModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('avatarFileInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        avatarImg.src = ev.target.result;
+        localStorage.setItem('hips_avatar', ev.target.result);
+        avatarModal.classList.add('hidden');
+        avatarModal.classList.remove('flex');
+        showToast('Đã cập nhật ảnh đại diện!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('saveAvatarUrl').addEventListener('click', () => {
+      const url = document.getElementById('avatarUrlInput').value.trim();
+      if (!url) return;
+      avatarImg.src = url;
+      localStorage.setItem('hips_avatar', url);
+      avatarModal.classList.add('hidden');
+      avatarModal.classList.remove('flex');
+      showToast('Đã cập nhật ảnh đại diện từ link!');
+    });
+
+    document.getElementById('resetAvatarBtn').addEventListener('click', () => {
+      localStorage.removeItem('hips_avatar');
+      avatarImg.src = DEFAULT_AVATAR;
+      avatarModal.classList.add('hidden');
+      avatarModal.classList.remove('flex');
+      showToast('Đã khôi phục ảnh đại diện mặc định!');
+    });
+
+    // === 8. YOUTUBE IFRAME PLAYER API ===
+    let ytPlayer = null;
+    let isPlayerReady = false;
+    let progressInterval = null;
+
+    function formatTime(sec) {
+      sec = Math.floor(sec || 0);
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '100%',
+        width: '100%',
+        videoId: 'Ra1RE9eV-Mk',
+        playerVars: {
+          autoplay: 0,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: (e) => {
+            isPlayerReady = true;
+            e.target.setVolume(75);
+            const dur = e.target.getDuration();
+            if (dur) document.getElementById('durationTime').textContent = formatTime(dur);
+          },
+          onStateChange: (e) => {
+            const vinyl = document.getElementById('vinylDisc');
+            const eq = document.getElementById('eqContainer');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const statusEl = document.getElementById('playerStatus');
+
+            if (e.data === YT.PlayerState.PLAYING) {
+              vinyl.classList.remove('vinyl-paused');
+              vinyl.classList.add('vinyl-spinning');
+              eq.classList.add('eq-playing');
+              playIcon.classList.add('hidden');
+              pauseIcon.classList.remove('hidden');
+              statusEl.textContent = 'Đang phát từ YouTube...';
+              startProgressLoop();
+            } else {
+              vinyl.classList.remove('vinyl-spinning');
+              vinyl.classList.add('vinyl-paused');
+              eq.classList.remove('eq-playing');
+              playIcon.classList.remove('hidden');
+              pauseIcon.classList.add('hidden');
+              statusEl.textContent = e.data === YT.PlayerState.PAUSED ? 'Đã tạm dừng' : 'Bấm Play để phát nhạc từ YouTube';
+              stopProgressLoop();
+            }
+          }
+        }
+      });
+    };
+
+    function startProgressLoop() {
+      stopProgressLoop();
+      progressInterval = setInterval(() => {
+        if (!isPlayerReady || !ytPlayer) return;
+        const cur = ytPlayer.getCurrentTime();
+        const dur = ytPlayer.getDuration();
+        if (dur > 0) {
+          document.getElementById('currentTime').textContent = formatTime(cur);
+          document.getElementById('durationTime').textContent = formatTime(dur);
+          document.getElementById('seekBar').value = (cur / dur) * 100;
+        }
+      }, 500);
+    }
+
+    function stopProgressLoop() {
+      if (progressInterval) clearInterval(progressInterval);
+    }
+
+    document.getElementById('playPauseBtn').addEventListener('click', () => {
+      if (!isPlayerReady || !ytPlayer) {
+        showToast('Đang tải trình phát YouTube, thử lại sau 1 giây nhé!');
+        return;
+      }
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+
+    document.getElementById('seekBar').addEventListener('input', e => {
+      if (!isPlayerReady || !ytPlayer) return;
+      const dur = ytPlayer.getDuration();
+      if (dur > 0) {
+        ytPlayer.seekTo((e.target.value / 100) * dur, true);
+      }
+    });
+
+    document.getElementById('volumeSlider').addEventListener('input', e => {
+      if (!isPlayerReady || !ytPlayer) return;
+      const vol = Number(e.target.value);
+      ytPlayer.setVolume(vol);
+      if (vol > 0 && ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        document.getElementById('volHighIcon').classList.remove('hidden');
+        document.getElementById('volMuteIcon').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('muteBtn').addEventListener('click', () => {
+      if (!isPlayerReady || !ytPlayer) return;
+      const highIcon = document.getElementById('volHighIcon');
+      const muteIcon = document.getElementById('volMuteIcon');
+      if (ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        highIcon.classList.remove('hidden');
+        muteIcon.classList.add('hidden');
+      } else {
+        ytPlayer.mute();
+        highIcon.classList.add('hidden');
+        muteIcon.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('toggleMiniVideo').addEventListener('click', () => {
+      const wrapper = document.getElementById('miniVideoWrapper');
+      wrapper.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
